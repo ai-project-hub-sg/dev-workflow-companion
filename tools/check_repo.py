@@ -125,7 +125,8 @@ def check_skill(errors):
 
 
 def check_plugin_manifest(errors):
-    path = ROOT / ".devin-plugin" / "plugin.json"
+    plugin_root = ROOT / "plugins" / "dev-workflow-companion"
+    path = plugin_root / ".devin-plugin" / "plugin.json"
     rel = path.relative_to(ROOT).as_posix()
     if not path.exists():
         errors.append(f"{rel}: 插件配置不存在")
@@ -147,11 +148,15 @@ def check_plugin_manifest(errors):
     if Path(skills).is_absolute() or ".." in parts:
         errors.append(f"{rel}: skills 不能指到插件外部")
         return
-    skill_file = ROOT / skills / "dev-workflow-companion" / "SKILL.md"
+    skill_file = plugin_root / skills / "dev-workflow-companion" / "SKILL.md"
     if not skill_file.exists():
         errors.append(f"{rel}: skills 指向的目录里没有 dev-workflow-companion/SKILL.md")
-    if data.get("rules") != []:
-        errors.append(f"{rel}: rules 必须为空；仓库维护用 AGENTS.md 不应注入消费者项目")
+        return
+    if (plugin_root / "AGENTS.md").exists():
+        errors.append("plugins/dev-workflow-companion/AGENTS.md: 插件包不应携带仓库维护规则")
+    canonical_skill = ROOT / ".devin" / "skills" / "dev-workflow-companion" / "SKILL.md"
+    if canonical_skill.exists() and canonical_skill.read_bytes() != skill_file.read_bytes():
+        errors.append("plugins/dev-workflow-companion/skills/dev-workflow-companion/SKILL.md: 与仓库内 skill 内容不一致")
 
 
 def check_workflow(errors):
