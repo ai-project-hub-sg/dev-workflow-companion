@@ -1,2 +1,2 @@
 # One full author identity per line: Display Name <email>
-notebook <302331726+ai-project-hub-sg@users.noreply.github.com>
+notebook <ai-project-hub@outlook.com>
