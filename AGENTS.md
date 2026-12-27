@@ -11,7 +11,20 @@
 
 本项目是一个新的薄实验：白话确认在前，成熟工具在后；只保留能证明减少误解、返工和维护成本的能力。首轮自举只证明它能保护本仓库，不证明它已经适合所有项目。旧项目只可作为教训和零件库，不是本项目的治理权威。
 
-本项目必须自我包含。维护本项目前必须先读 [docs/origin.md](docs/origin.md)；未来在本项目内工作时，以本文件、README、docs、templates、examples、tools 和 GitHub issue 反馈为准。rewrite/调研工作区不是日常前置上下文，但它是按需查证的历史证据库；什么时候读哪类材料见 [docs/rewrite-archive-map.md](docs/rewrite-archive-map.md)。
+本项目必须自我包含。未来在本项目内工作时，以本文件、README、docs、templates、examples、tools 和 GitHub issue 反馈为准。rewrite/调研工作区不是日常前置上下文，但它是按需查证的历史证据库；什么时候读哪类材料见 [docs/rewrite-archive-map.md](docs/rewrite-archive-map.md)。
+
+“维护”不等于任何小修改都必须全文阅读来历文档；但涉及含义、行为、边界或方向的修改，必须按下面的上下文读取级别执行。无法判断属于哪一级时，按更高一级处理，不得往低风险猜。
+
+## 上下文读取级别
+
+| 任务类型 | 最低上下文要求 |
+|---|---|
+| 纯机械修正：错别字、空白、链接、格式，且不改变含义 | 读当前文件相关段落和 diff；不要求读 `docs/origin.md` 全文 |
+| 用户可见文案、README、模板、示例的含义调整 | 读 `docs/origin.md` 中“项目为什么存在”“设计判断”“走偏信号”相关节，以及相关文件 |
+| 外部试用设计、反馈归因、旧技能污染判断 | 读 `docs/origin.md` 中“当前阶段”“旧全局技能污染”“后续开发上下文”相关节和 `docs/external-trial.md` |
+| 修改 skill、插件包、分发方式、检查脚本、仓库保护 | 读 `docs/origin.md` 全文和相关专项文档 |
+| 修改本文件、项目定位、白话三件套，或新增/删除模板、检查、脚本 | 读 `docs/origin.md` 全文；说明对应真实痛点和退出条件；重大方向先请用户裁决 |
+| 恢复或推翻旧机制、引入新标准、处理旧仓库去留 | 读 `docs/origin.md` 全文，并按 `docs/rewrite-archive-map.md` 回查证据；结论必须写回本仓库 |
 
 ## 当前阶段
 
