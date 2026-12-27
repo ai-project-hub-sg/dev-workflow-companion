@@ -7,6 +7,11 @@ import subprocess
 import sys
 from urllib.parse import unquote
 
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+if hasattr(sys.stderr, "reconfigure"):
+    sys.stderr.reconfigure(encoding="utf-8", errors="replace")
+
 ROOT = Path(__file__).resolve().parents[1]
 TEXT_SUFFIXES = {
     ".md", ".py", ".yml", ".yaml", ".txt", ".json", ".gitignore",
