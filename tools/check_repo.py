@@ -150,6 +150,8 @@ def check_plugin_manifest(errors):
     skill_file = ROOT / skills / "dev-workflow-companion" / "SKILL.md"
     if not skill_file.exists():
         errors.append(f"{rel}: skills 指向的目录里没有 dev-workflow-companion/SKILL.md")
+    if data.get("rules") != []:
+        errors.append(f"{rel}: rules 必须为空；仓库维护用 AGENTS.md 不应注入消费者项目")
 
 
 def check_workflow(errors):
