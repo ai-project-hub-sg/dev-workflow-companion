@@ -11,7 +11,7 @@
 
 本项目是一个新的薄实验：白话确认在前，成熟工具在后；只保留能证明减少误解、返工和维护成本的能力。首轮自举只证明它能保护本仓库，不证明它已经适合所有项目。旧项目只可作为教训和零件库，不是本项目的治理权威。
 
-本项目必须自我包含。维护本项目前必须先读 [docs/origin.md](docs/origin.md)；未来在本项目内工作时，以本文件、README、docs、templates、examples、tools 和 GitHub issue 反馈为准。不要假设存在或必须读取任何外部 rewrite/调研工作区。那些材料只是历史来源，不是本项目运行时的前置上下文。
+本项目必须自我包含。维护本项目前必须先读 [docs/origin.md](docs/origin.md)；未来在本项目内工作时，以本文件、README、docs、templates、examples、tools 和 GitHub issue 反馈为准。rewrite/调研工作区不是日常前置上下文，但它是按需查证的历史证据库；什么时候读哪类材料见 [docs/rewrite-archive-map.md](docs/rewrite-archive-map.md)。
 
 ## 当前阶段
 
