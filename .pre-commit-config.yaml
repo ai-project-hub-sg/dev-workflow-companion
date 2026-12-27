@@ -4,14 +4,14 @@ repos:
     hooks:
       - id: check-repo
         name: 检查仓库文本与结构
-        entry: python tools/check_repo.py
+        entry: python -X utf8 tools/check_repo.py
         language: system
         pass_filenames: false
         always_run: true
         stages: [pre-commit]
       - id: check-outgoing-authors
         name: 检查本次推送作者
-        entry: python tools/check_outgoing_authors.py --mode prepush
+        entry: python -X utf8 tools/check_outgoing_authors.py --mode prepush
         language: system
         pass_filenames: false
         always_run: true
