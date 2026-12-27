@@ -22,7 +22,7 @@
 
 ### 方式一：插件试用（优先验证的方向）
 
-本仓库带有实验性的插件配置。成熟做法是使用 Devin 自己的插件安装机制，而不是本项目自研安装器。
+本仓库带有实验性的插件包 `plugins/dev-workflow-companion`。成熟做法是使用 Devin 自己的插件安装机制，而不是本项目自研安装器；可试用的安装来源是 `ai-project-hub-sg/dev-workflow-companion#plugins/dev-workflow-companion`。
 
 如果需要安装或试装插件，必须先获得用户当次明确同意。安装后如果发现插件机制不能正确读取当前 skill 目录，不要自研复杂工具绕过；先记录问题，再调整仓库结构。
 
