@@ -33,7 +33,7 @@
 - `templates/start-restatement.md`：Agent 开工前用自己的话复述任务；
 - `templates/completion-receipt.md`：完成后告诉用户怎么看结果。
 
-`examples/requirement-card.example.md` 给出了一个填好的例子。
+`examples/requirement-card.example.md` 给出了一个填好的例子。需求卡和开工回述不是形式产物：如果任务存在多种理解、涉及设计取舍、会修改工作规则/模板/skill/插件、或有外部影响，Agent 必须等用户明确确认后才能动手；明确、机械、可逆的小修可以在复述后继续。
 
 ## Agent 如何使用
 
@@ -44,7 +44,8 @@
 1. 目标是不是你想要的；
 2. 不做什么是否符合预期；
 3. 验证方式你是否能看懂；
-4. 是否接受它说明的风险和取舍。
+4. 是否接受它说明的风险和取舍；
+5. 这次是否必须先等你明确确认后才能动手。
 
 ## 这个仓库自己的保护试验
 
