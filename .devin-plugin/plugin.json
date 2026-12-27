@@ -1,0 +1,15 @@
+{
+  "name": "dev-workflow-companion",
+  "version": "0.1.0",
+  "description": "Plain-language development workflow companion for small real projects",
+  "skills": ".devin/skills",
+  "license": "LicenseRef-MITNC-1.0",
+  "repository": "https://github.com/ai-project-hub-sg/dev-workflow-companion",
+  "homepage": "https://github.com/ai-project-hub-sg/dev-workflow-companion",
+  "keywords": [
+    "plain-language",
+    "workflow",
+    "confirmation",
+    "agent"
+  ]
+}

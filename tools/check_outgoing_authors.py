@@ -73,7 +73,7 @@ def scan(base, head):
     return commits, bad, allowed
 
 
-def print_failure(bad, allowed):
+def print_failure(bad, allowed, mode):
     print("提交作者检查未通过。")
     print("这些提交使用了项目不允许的名字或邮箱：")
     for commit, identity in bad:
@@ -81,6 +81,8 @@ def print_failure(bad, allowed):
     print("当前允许的身份是：")
     for identity in sorted(allowed):
         print(f"- {identity}")
+    if mode == "all":
+        print("注意：--mode all 会把历史提交也按当前名单检查。项目如果曾经合法更换身份，这不代表当前违规；合并申请和推送应使用范围检查。")
     print("如果这是合法新身份，请先请项目所有者确认并更新允许名单；否则请修正提交身份后再继续。")
 
 
@@ -108,7 +110,7 @@ def main():
         return 2
 
     if bad:
-        print_failure(bad, allowed)
+        print_failure(bad, allowed, args.mode)
         return 1
     print(f"提交作者检查通过：检查了 {len(commits)} 笔提交")
     return 0
