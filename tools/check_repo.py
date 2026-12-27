@@ -2,6 +2,7 @@
 """Small repository hygiene checks for dev-workflow-companion."""
 
 from pathlib import Path
+import json
 import re
 import subprocess
 import sys
@@ -123,6 +124,34 @@ def check_skill(errors):
         errors.append(f"{rel}: frontmatter 缺少 description")
 
 
+def check_plugin_manifest(errors):
+    path = ROOT / ".devin-plugin" / "plugin.json"
+    rel = path.relative_to(ROOT).as_posix()
+    if not path.exists():
+        errors.append(f"{rel}: 插件配置不存在")
+        return
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as exc:
+        errors.append(f"{rel}: 不是合法 JSON（第 {exc.lineno} 行）")
+        return
+    if data.get("name") != "dev-workflow-companion":
+        errors.append(f"{rel}: name 必须是 dev-workflow-companion")
+    if not data.get("version"):
+        errors.append(f"{rel}: 缺少 version")
+    skills = data.get("skills")
+    if not isinstance(skills, str) or not skills:
+        errors.append(f"{rel}: skills 必须指向插件内部目录")
+        return
+    parts = Path(skills).parts
+    if Path(skills).is_absolute() or ".." in parts:
+        errors.append(f"{rel}: skills 不能指到插件外部")
+        return
+    skill_file = ROOT / skills / "dev-workflow-companion" / "SKILL.md"
+    if not skill_file.exists():
+        errors.append(f"{rel}: skills 指向的目录里没有 dev-workflow-companion/SKILL.md")
+
+
 def check_workflow(errors):
     path = ROOT / ".github" / "workflows" / "quality.yml"
     rel = path.relative_to(ROOT).as_posix()
@@ -150,6 +179,7 @@ def main():
                     pass
     check_templates(errors)
     check_skill(errors)
+    check_plugin_manifest(errors)
     check_workflow(errors)
 
     if errors:
