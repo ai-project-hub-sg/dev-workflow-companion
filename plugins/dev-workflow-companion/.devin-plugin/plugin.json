@@ -1,6 +1,6 @@
 {
   "name": "dev-workflow-companion",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Plain-language development workflow companion for small real projects",
   "skills": "skills",
   "license": "LicenseRef-MITNC-1.0",

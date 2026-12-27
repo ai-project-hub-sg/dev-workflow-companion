@@ -32,6 +32,6 @@ jobs:
       - name: Run repository checks
         run: pre-commit run --all-files --hook-stage pre-commit
 
-      - name: Check pull request authors
+      - name: Check local authors in pull request commits
         if: github.event_name == 'pull_request'
         run: python tools/check_outgoing_authors.py --mode range --base "${{ github.event.pull_request.base.sha }}" --head "${{ github.event.pull_request.head.sha }}"
