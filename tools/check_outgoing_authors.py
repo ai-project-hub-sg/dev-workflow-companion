@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check that commits being pushed or merged use allowed author identities."""
+"""Check that local commits being pushed or reviewed use allowed author identities."""
 
 import argparse
 import os
@@ -30,14 +30,14 @@ def run_git(args):
 
 def load_allowed():
     if not ALLOWED_FILE.exists():
-        raise RuntimeError("缺少 .github/allowed-authors.txt，无法判断允许提交身份")
+        raise RuntimeError("缺少 .github/allowed-authors.txt，无法判断本地提交允许身份")
     allowed = []
     for line in ALLOWED_FILE.read_text(encoding="utf-8").splitlines():
         line = line.strip()
         if line and not line.startswith("#"):
             allowed.append(line)
     if not allowed:
-        raise RuntimeError(".github/allowed-authors.txt 是空的，无法判断允许提交身份")
+        raise RuntimeError(".github/allowed-authors.txt 是空的，无法判断本地提交允许身份")
     return set(allowed)
 
 
@@ -51,14 +51,19 @@ def commits_in_range(base, head):
     if not commit_exists(head):
         raise RuntimeError(f"找不到要检查的提交：{head or '(空)'}")
     rev_range = f"{base}..{head}" if commit_exists(base) else head
-    result = run_git(["log", "--format=%H%x00%an%x00%ae", rev_range])
+    result = run_git(["log", "--format=%H%x00%an%x00%ae%x00%cn%x00%ce", rev_range])
     if result.returncode != 0:
         raise RuntimeError("无法读取提交记录：" + result.stderr.strip())
     commits = []
     for line in result.stdout.splitlines():
         parts = line.split("\x00")
-        if len(parts) == 3:
-            commits.append({"sha": parts[0], "name": parts[1], "email": parts[2]})
+        if len(parts) == 5:
+            commits.append({
+                "sha": parts[0],
+                "name": parts[1],
+                "email": parts[2],
+                "committer": f"{parts[3]} <{parts[4]}>",
+            })
     return commits
 
 
@@ -74,16 +79,20 @@ def scan(base, head):
 
 
 def print_failure(bad, allowed, mode):
-    print("提交作者检查未通过。")
-    print("这些提交使用了项目不允许的名字或邮箱：")
+    print("本地提交作者检查未通过。")
+    print("本次检查范围内的提交，使用了项目不允许的名字或邮箱：")
     for commit, identity in bad:
-        print(f"- {commit['sha'][:12]}: {identity}")
-    print("当前允许的身份是：")
+        note = ""
+        if commit.get("committer") == "GitHub <noreply@github.com>":
+            note = "（提交生成者显示为 GitHub，可能是服务端合并提交）"
+        print(f"- {commit['sha'][:12]}: {identity}{note}")
+    print("当前允许用于本地提交的身份是：")
     for identity in sorted(allowed):
         print(f"- {identity}")
+    print("这个检查用于判断本地提交身份；GitHub 服务端在把合并申请合入 main 时生成的提交作者，不属于本地身份漂移。")
     if mode == "all":
-        print("注意：--mode all 会把历史提交也按当前名单检查。项目如果曾经合法更换身份，这不代表当前违规；合并申请和推送应使用范围检查。")
-    print("如果这是合法新身份，请先请项目所有者确认并更新允许名单；否则请修正提交身份后再继续。")
+        print("注意：--mode all 会机械扫描全部历史，可能把 GitHub 服务端生成的合并提交也列出来；它只适合诊断历史，不适合作为当前违规结论。项目如果曾经合法更换身份，也不代表当前违规；合并申请和推送应使用范围检查。")
+    print("如果这是合法的新本地身份，请先请项目所有者确认并更新允许名单；否则请修正本地提交身份后再继续。")
 
 
 def main():
@@ -106,13 +115,13 @@ def main():
     try:
         commits, bad, allowed = scan(base, head)
     except RuntimeError as exc:
-        print("提交作者检查无法完成：" + str(exc))
+        print("本地提交作者检查无法完成：" + str(exc))
         return 2
 
     if bad:
         print_failure(bad, allowed, args.mode)
         return 1
-    print(f"提交作者检查通过：检查了 {len(commits)} 笔提交")
+    print(f"本地提交作者检查通过：本次检查范围内的 {len(commits)} 笔提交都使用允许身份")
     return 0
 
 

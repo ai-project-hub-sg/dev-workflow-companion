@@ -10,7 +10,7 @@ repos:
         always_run: true
         stages: [pre-commit]
       - id: check-outgoing-authors
-        name: 检查本次推送作者
+        name: 检查本次推送的本地作者
         entry: python -X utf8 tools/check_outgoing_authors.py --mode prepush
         language: system
         pass_filenames: false

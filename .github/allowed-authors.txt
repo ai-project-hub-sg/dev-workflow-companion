@@ -1,3 +1,5 @@
-# One full author identity per line: Display Name <email>
+# One full local author identity per line: Display Name <email>
+# 这份名单只约束本地开发提交；推送前检查和合并申请自动检查都以它为准。
+# GitHub 服务端在把合并申请合入 main 时生成的提交作者，不按这份名单判断。
 # 历史说明：早期三笔提交曾使用 GitHub 隐藏邮箱身份；该身份只作为历史事实，不适用于今后的提交。
 notebook <ai-project-hub@outlook.com>

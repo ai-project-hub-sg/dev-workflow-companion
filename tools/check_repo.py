@@ -138,8 +138,15 @@ def check_plugin_manifest(errors):
         return
     if data.get("name") != "dev-workflow-companion":
         errors.append(f"{rel}: name 必须是 dev-workflow-companion")
-    if not data.get("version"):
+    version = data.get("version")
+    if not version:
         errors.append(f"{rel}: 缺少 version")
+    else:
+        versions_doc = ROOT / "docs" / "plugin-versions.md"
+        if not versions_doc.exists():
+            errors.append("docs/plugin-versions.md: 插件版本说明不存在")
+        elif not re.search(rf"^###\s+{re.escape(version)}\s*$", versions_doc.read_text(encoding="utf-8"), re.M):
+            errors.append(f"docs/plugin-versions.md: 缺少当前插件版本 {version} 的白话说明")
     skills = data.get("skills")
     if not isinstance(skills, str) or not skills:
         errors.append(f"{rel}: skills 必须指向插件内部目录")
