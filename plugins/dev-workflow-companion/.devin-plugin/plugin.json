@@ -1,7 +1,7 @@
 {
   "name": "dev-workflow-companion",
-  "version": "0.2.0",
-  "description": "Plain-language development workflow companion for small real projects",
+  "version": "0.3.0",
+  "description": "Plain-language development workflow companion that helps users build real projects with agents without learning development tooling jargon",
   "skills": "skills",
   "license": "LicenseRef-MITNC-1.0",
   "repository": "https://github.com/ai-project-hub-sg/dev-workflow-companion",
